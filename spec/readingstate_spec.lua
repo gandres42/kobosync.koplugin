@@ -170,3 +170,26 @@ describe("ReadingState.plan", function()
         assert.are.equal("noop", ReadingState.plan(nil, nil, {}))
     end)
 end)
+
+describe("ReadingState.from_state_response", function()
+    local state = {
+        EntitlementId = "uuid-1",
+        LastModified = "2026-07-25T10:00:00Z",
+        CurrentBookmark = { ProgressPercent = 42 },
+    }
+
+    it("takes the one state from the list calibre-web answers with", function()
+        assert.are.equal(state, ReadingState.from_state_response({ state }))
+    end)
+
+    it("accepts a bare state object", function()
+        assert.are.equal(state, ReadingState.from_state_response(state))
+    end)
+
+    it("returns nil for an empty list, a missing body or a state it cannot date", function()
+        assert.is_nil(ReadingState.from_state_response({}))
+        assert.is_nil(ReadingState.from_state_response(nil))
+        assert.is_nil(ReadingState.from_state_response("nope"))
+        assert.is_nil(ReadingState.from_state_response({ { EntitlementId = "uuid-1" } }))
+    end)
+end)

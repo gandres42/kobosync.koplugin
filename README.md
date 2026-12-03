@@ -9,8 +9,10 @@ Kobo's sync protocol is normally only spoken by Kobo's stock firmware. This plug
 - **Library sync** — new, changed and removed books are mirrored from the server
   - *Keep every book on this device*: every book the catalog lists is downloaded, and new ones follow as they arrive — on a first sync that is the whole library
   - *On demand* (for large libraries): sync only updates the catalog; browse the server library on-device — grouped by series, chapters in reading order, optionally as a cover grid — and download books as you open them
-- **Unattended syncs** — optionally refresh the catalog every 15, 30 or 60 minutes; runs only while Wi-Fi is already on, never starts downloads, and holds any deletions it finds until a sync you start yourself
-- **Two-way reading progress sync** — progress and finished/reading status, with newest-wins conflict resolution; queued offline and uploaded on the next sync
+- **Progress sync after page turns** — once you stop turning pages for a few seconds (5 by default; 3–60 or off), the open book's position is sent to the server. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync
+- **Sync at startup** — optionally sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book; it only speaks up if the server cannot be reached or something fails
+- **Fails fast when the server is down** — every sync first checks, within seconds and without blocking the reader, that the server answers; a sync you start yourself says so instead of waiting out a long timeout
+- **Two-way reading progress sync** — progress and finished/reading status, with newest-wins conflict resolution; queued offline and uploaded on the next sync. The library itself (new, changed and removed books) is synchronized when you tap *Synchronize now*
 - **Jump to server progress** — when a book is opened and the server knows a newer position, KOReader offers to jump there
 - **Safe deletions** — books removed on the server are only deleted locally after confirmation
 - Bulk-download confirmation on first sync, incremental syncs afterwards, epub preferred over kepub, gesture-assignable sync action

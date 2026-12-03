@@ -7,6 +7,8 @@ return {
         "%1 冊",
     ["%1 columns"] =
         "%1 列",
+    ["%1 seconds"] =
+        "%1 秒",
     ["%1 series, %2 books"] =
         "%1 シリーズ、%2 冊",
     ["(downloaded only)"] =
@@ -29,8 +31,6 @@ return {
         "ダウンロード済み: %1",
     ["Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser."] =
         "ライブラリのすべての本をダウンロードし、新しい本が追加されるたびに取得します。初回同期ではライブラリ全体が対象になります。無効にすると同期はカタログの更新のみを行い、本はサーバーライブラリの閲覧画面から 1 冊ずつダウンロードします。",
-    ["Every %1 minutes"] =
-        "%1 分ごと",
     ["Failed downloads: %1"] =
         "ダウンロード失敗: %1",
     ["Failed: %1"] =
@@ -67,6 +67,12 @@ return {
         "Kobo Sync: %1 件、%2 ページ目…",
     ["Kobo Sync: already synchronizing."] =
         "Kobo Sync: すでに同期中です。",
+    ["Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it."] =
+        "Kobo Sync: サーバーに接続できません。\n%1\n\nサーバーが稼働していて、このデバイスから接続できることを確認してください。",
+    ["Kobo Sync: contacting the server…"] =
+        "Kobo Sync: サーバーに接続中…",
+    ["Kobo Sync: could not send reading progress: %1"] =
+        "Kobo Sync: 読書進捗を送信できませんでした: %1",
     ["Kobo Sync: download %1 book(s) from “%2”?\n\n%3"] =
         "Kobo Sync: 「%2」から %1 冊をダウンロードしますか?\n\n%3",
     ["Kobo Sync: download %1 book(s) to this device now?"] =
@@ -115,10 +121,6 @@ return {
         "リセット",
     ["Reset sync"] =
         "同期をリセット",
-    ["Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself."] =
-        "Wi-Fi がすでにオンのときだけ実行され、カタログの更新のみを行います。自動実行がダウンロードを開始することはなく、見つかった削除は次に自分で開始した同期まで保留されます。",
-    ["Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes."] =
-        "固定の待ち時間ではなく、デバイスがオンラインになり次第、同じ自動同期を実行します。カタログのみを更新し、5 分以内にネットワークが現れなければ中止します。",
     ["Save"] =
         "保存",
     ["Search"] =
@@ -129,6 +131,10 @@ return {
         "検索: %1",
     ["Search…"] =
         "検索…",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
+        "デバイスがオンラインになると読書進捗を送信し、開いている本についてサーバーに、より新しい位置があれば、そこへ移動するか確認します。サーバーに接続できない場合やエラーが発生した場合を除き、何も表示しません。ライブラリ自体は、指示したときにのみ同期されます。",
+    ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
+        "ページめくりをこの時間止めると、開いている本の読書位置をサーバーに送信します。Wi-Fi がすでにオンのときのみ動作し、メッセージは表示しません。送信できなかった位置は後の同期で送信されます。",
     ["Server: %1"] =
         "サーバー: %1",
     ["Set server URL"] =
@@ -141,10 +147,8 @@ return {
         "そのまま",
     ["Stop synchronizing"] =
         "同期を停止",
-    ["Sync automatically: every %1 minutes"] =
-        "自動同期: %1 分ごと",
-    ["Sync automatically: off"] =
-        "自動同期: オフ",
+    ["Sync reading progress after page turns: %1"] =
+        "ページめくり後に読書進捗を同期: %1",
     ["Sync when KOReader starts: %1"] =
         "KOReader の起動時に同期: %1",
     ["Synchronize now"] =
@@ -153,8 +157,6 @@ return {
         "セルフホストの Kobo Sync サーバーとライブラリおよび読書進捗を同期します ",
     ["Text list"] =
         "テキスト一覧",
-    ["Upload reading progress when closing a book: %1"] =
-        "本を閉じるときに読書進捗をアップロード: %1",
     ["cannot write to the cover cache"] =
         "表紙キャッシュに書き込めません",
     ["never"] =

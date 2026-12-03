@@ -7,6 +7,8 @@ return {
         "%1 libros",
     ["%1 columns"] =
         "%1 columnas",
+    ["%1 seconds"] =
+        "%1 segundos",
     ["%1 series, %2 books"] =
         "%1 series, %2 libros",
     ["(downloaded only)"] =
@@ -29,8 +31,6 @@ return {
         "Descargados: %1",
     ["Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser."] =
         "Descarga todos los libros de la biblioteca y obtiene los nuevos a medida que llegan; en una primera sincronización eso significa la biblioteca entera. Si se desactiva, la sincronización solo actualiza el catálogo y los libros se descargan de uno en uno desde el explorador de la biblioteca del servidor.",
-    ["Every %1 minutes"] =
-        "Cada %1 minutos",
     ["Failed downloads: %1"] =
         "Descargas fallidas: %1",
     ["Failed: %1"] =
@@ -67,6 +67,12 @@ return {
         "Kobo Sync: %1 elementos, página %2…",
     ["Kobo Sync: already synchronizing."] =
         "Kobo Sync: ya se está sincronizando.",
+    ["Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it."] =
+        "Kobo Sync: no se puede contactar con el servidor.\n%1\n\nCompruebe que está en funcionamiento y que este dispositivo puede acceder a él.",
+    ["Kobo Sync: contacting the server…"] =
+        "Kobo Sync: contactando con el servidor…",
+    ["Kobo Sync: could not send reading progress: %1"] =
+        "Kobo Sync: no se pudo enviar el progreso de lectura: %1",
     ["Kobo Sync: download %1 book(s) from “%2”?\n\n%3"] =
         "Kobo Sync: ¿descargar %1 libro(s) de «%2»?\n\n%3",
     ["Kobo Sync: download %1 book(s) to this device now?"] =
@@ -115,10 +121,6 @@ return {
         "Reiniciar",
     ["Reset sync"] =
         "Reiniciar sincronización",
-    ["Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself."] =
-        "Solo se ejecuta con el Wi-Fi ya encendido y solo actualiza el catálogo: una ejecución automática nunca inicia descargas, y las eliminaciones que detecte esperan a la próxima sincronización que usted inicie.",
-    ["Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes."] =
-        "Ejecuta la misma sincronización automática en cuanto el dispositivo está en línea, en lugar de tras una espera fija: solo el catálogo, y se abandona si la red no aparece en cinco minutos.",
     ["Save"] =
         "Guardar",
     ["Search"] =
@@ -129,6 +131,10 @@ return {
         "Búsqueda: %1",
     ["Search…"] =
         "Buscar…",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
+        "Envía el progreso de lectura en cuanto el dispositivo está en línea y ofrece ir a una posición más reciente que el servidor tenga para el libro abierto. No muestra nada salvo que no se pueda contactar con el servidor o algo falle. La biblioteca en sí solo se sincroniza cuando usted lo pide.",
+    ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
+        "Envía la posición de lectura del libro abierto al servidor cuando deja de pasar páginas durante este tiempo. Solo se ejecuta con el Wi-Fi ya encendido y nunca muestra mensajes; una posición que no se pudo enviar se envía con una sincronización posterior.",
     ["Server: %1"] =
         "Servidor: %1",
     ["Set server URL"] =
@@ -141,10 +147,8 @@ return {
         "Quedarse",
     ["Stop synchronizing"] =
         "Detener la sincronización",
-    ["Sync automatically: every %1 minutes"] =
-        "Sincronizar automáticamente: cada %1 minutos",
-    ["Sync automatically: off"] =
-        "Sincronizar automáticamente: desactivado",
+    ["Sync reading progress after page turns: %1"] =
+        "Sincronizar el progreso de lectura tras pasar páginas: %1",
     ["Sync when KOReader starts: %1"] =
         "Sincronizar al iniciar KOReader: %1",
     ["Synchronize now"] =
@@ -153,8 +157,6 @@ return {
         "Sincroniza la biblioteca y el progreso de lectura con un servidor Kobo Sync autoalojado ",
     ["Text list"] =
         "Lista de texto",
-    ["Upload reading progress when closing a book: %1"] =
-        "Subir el progreso de lectura al cerrar un libro: %1",
     ["cannot write to the cover cache"] =
         "no se puede escribir en la caché de portadas",
     ["never"] =

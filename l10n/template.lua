@@ -7,6 +7,8 @@ return {
         "%1 books",
     ["%1 columns"] =
         "%1 columns",
+    ["%1 seconds"] =
+        "%1 seconds",
     ["%1 series, %2 books"] =
         "%1 series, %2 books",
     ["(downloaded only)"] =
@@ -29,8 +31,6 @@ return {
         "Downloaded: %1",
     ["Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser."] =
         "Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser.",
-    ["Every %1 minutes"] =
-        "Every %1 minutes",
     ["Failed downloads: %1"] =
         "Failed downloads: %1",
     ["Failed: %1"] =
@@ -67,6 +67,12 @@ return {
         "Kobo Sync: %1 items, page %2…",
     ["Kobo Sync: already synchronizing."] =
         "Kobo Sync: already synchronizing.",
+    ["Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it."] =
+        "Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it.",
+    ["Kobo Sync: contacting the server…"] =
+        "Kobo Sync: contacting the server…",
+    ["Kobo Sync: could not send reading progress: %1"] =
+        "Kobo Sync: could not send reading progress: %1",
     ["Kobo Sync: download %1 book(s) from “%2”?\n\n%3"] =
         "Kobo Sync: download %1 book(s) from “%2”?\n\n%3",
     ["Kobo Sync: download %1 book(s) to this device now?"] =
@@ -115,10 +121,6 @@ return {
         "Reset",
     ["Reset sync"] =
         "Reset sync",
-    ["Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself."] =
-        "Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself.",
-    ["Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes."] =
-        "Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes.",
     ["Save"] =
         "Save",
     ["Search"] =
@@ -129,6 +131,10 @@ return {
         "Search: %1",
     ["Search…"] =
         "Search…",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
+        "Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it.",
+    ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
+        "Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync.",
     ["Server: %1"] =
         "Server: %1",
     ["Set server URL"] =
@@ -141,10 +147,8 @@ return {
         "Stay",
     ["Stop synchronizing"] =
         "Stop synchronizing",
-    ["Sync automatically: every %1 minutes"] =
-        "Sync automatically: every %1 minutes",
-    ["Sync automatically: off"] =
-        "Sync automatically: off",
+    ["Sync reading progress after page turns: %1"] =
+        "Sync reading progress after page turns: %1",
     ["Sync when KOReader starts: %1"] =
         "Sync when KOReader starts: %1",
     ["Synchronize now"] =
@@ -153,8 +157,6 @@ return {
         "Synchronizes library and reading progress with a self-hosted Kobo Sync server ",
     ["Text list"] =
         "Text list",
-    ["Upload reading progress when closing a book: %1"] =
-        "Upload reading progress when closing a book: %1",
     ["cannot write to the cover cache"] =
         "cannot write to the cover cache",
     ["never"] =

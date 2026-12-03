@@ -7,6 +7,8 @@ return {
         "%1 sách",
     ["%1 columns"] =
         "%1 cột",
+    ["%1 seconds"] =
+        "%1 giây",
     ["%1 series, %2 books"] =
         "%1 bộ, %2 sách",
     ["(downloaded only)"] =
@@ -29,8 +31,6 @@ return {
         "Đã tải: %1",
     ["Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser."] =
         "Tải mọi cuốn sách trong thư viện và lấy sách mới khi chúng xuất hiện; ở lần đồng bộ đầu tiên, điều đó có nghĩa là toàn bộ thư viện. Khi tắt, đồng bộ chỉ cập nhật danh mục và sách được tải từng cuốn từ trình duyệt thư viện máy chủ.",
-    ["Every %1 minutes"] =
-        "Mỗi %1 phút",
     ["Failed downloads: %1"] =
         "Tải xuống thất bại: %1",
     ["Failed: %1"] =
@@ -67,6 +67,12 @@ return {
         "Kobo Sync: %1 mục, trang %2…",
     ["Kobo Sync: already synchronizing."] =
         "Kobo Sync: đang đồng bộ rồi.",
+    ["Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it."] =
+        "Kobo Sync: không kết nối được máy chủ.\n%1\n\nHãy kiểm tra rằng máy chủ đang chạy và thiết bị này có thể kết nối tới nó.",
+    ["Kobo Sync: contacting the server…"] =
+        "Kobo Sync: đang liên hệ máy chủ…",
+    ["Kobo Sync: could not send reading progress: %1"] =
+        "Kobo Sync: không gửi được tiến độ đọc: %1",
     ["Kobo Sync: download %1 book(s) from “%2”?\n\n%3"] =
         "Kobo Sync: tải %1 cuốn từ “%2”?\n\n%3",
     ["Kobo Sync: download %1 book(s) to this device now?"] =
@@ -115,10 +121,6 @@ return {
         "Đặt lại",
     ["Reset sync"] =
         "Đặt lại đồng bộ",
-    ["Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself."] =
-        "Chỉ chạy khi Wi-Fi đã bật và chỉ làm mới danh mục: lần chạy tự động không bao giờ bắt đầu tải xuống, và các mục bị xóa được giữ lại cho lần đồng bộ bạn tự khởi động.",
-    ["Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes."] =
-        "Chạy cùng một lần đồng bộ tự động ngay khi thiết bị có mạng, thay vì sau một khoảng chờ cố định: chỉ danh mục, và bỏ qua nếu mạng không xuất hiện trong năm phút.",
     ["Save"] =
         "Lưu",
     ["Search"] =
@@ -129,6 +131,10 @@ return {
         "Tìm: %1",
     ["Search…"] =
         "Tìm kiếm…",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
+        "Gửi tiến độ đọc ngay khi thiết bị có mạng, và đề nghị chuyển tới vị trí mới hơn mà máy chủ có cho cuốn sách đang mở. Không hiện thông báo nào trừ khi không kết nối được máy chủ hoặc có lỗi. Bản thân thư viện chỉ được đồng bộ khi bạn yêu cầu.",
+    ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
+        "Gửi vị trí đọc của cuốn sách đang mở lên máy chủ khi bạn đã ngừng lật trang trong khoảng thời gian này. Chỉ chạy khi Wi-Fi đã bật và không bao giờ hiện thông báo; vị trí chưa gửi được sẽ được gửi trong lần đồng bộ sau.",
     ["Server: %1"] =
         "Máy chủ: %1",
     ["Set server URL"] =
@@ -141,10 +147,8 @@ return {
         "Ở lại",
     ["Stop synchronizing"] =
         "Dừng đồng bộ",
-    ["Sync automatically: every %1 minutes"] =
-        "Tự động đồng bộ: mỗi %1 phút",
-    ["Sync automatically: off"] =
-        "Tự động đồng bộ: tắt",
+    ["Sync reading progress after page turns: %1"] =
+        "Đồng bộ tiến độ đọc sau khi lật trang: %1",
     ["Sync when KOReader starts: %1"] =
         "Đồng bộ khi khởi động KOReader: %1",
     ["Synchronize now"] =
@@ -153,8 +157,6 @@ return {
         "Đồng bộ thư viện và tiến độ đọc với máy chủ Kobo Sync tự lưu trữ ",
     ["Text list"] =
         "Danh sách văn bản",
-    ["Upload reading progress when closing a book: %1"] =
-        "Tải tiến độ đọc lên khi đóng sách: %1",
     ["cannot write to the cover cache"] =
         "không ghi được vào bộ đệm bìa sách",
     ["never"] =

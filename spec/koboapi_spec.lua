@@ -115,6 +115,20 @@ describe("KoboApi reading state", function()
         assert.are.equal("uuid-1", state[1].EntitlementId)
     end)
 
+    it("does not follow a redirect for a book's state, and reports it instead", function()
+        local api, calls = api_with({ { code = 307, headers = { location = "https://store" }, body = "" } })
+        local state, err = api:get_state("uuid-1")
+        assert.is_false(calls[1].redirect)
+        assert.is_nil(state)
+        assert.are.equal("HTTP 307", err)
+    end)
+
+    it("leaves redirects alone for everything else", function()
+        local api, calls = api_with({ { code = 200, headers = {}, body = "{}" } })
+        api:put_state("uuid-1", { EntitlementId = "uuid-1" })
+        assert.is_nil(calls[1].redirect)
+    end)
+
     it("puts state wrapped in ReadingStates with JSON content type", function()
         local api, calls = api_with({
             { code = 200, headers = {}, body = '{"RequestResult":"Success"}' },
@@ -345,5 +359,48 @@ describe("KoboApi sync_request", function()
         }
         assert.are.equal("t1", api:sync(nil, function() end))
         assert.are.equal(2, calls)
+    end)
+end)
+
+describe("KoboApi.ping", function()
+    it("sends one quick, non-redirecting GET to the prefix, off the UI thread", function()
+        local sent = {}
+        local api = KoboApi.new{
+            base_url = "https://example.com/kobo/token123/",
+            json = json,
+            request = function() error("ping must go through sync_request") end,
+            sync_request = function(req)
+                table.insert(sent, req)
+                return { code = 200, headers = {}, body = "{}" }
+            end,
+        }
+        assert.is_true(api:ping())
+        assert.are.equal(1, #sent)
+        assert.are.equal("https://example.com/kobo/token123/", sent[1].url)
+        assert.are.equal("GET", sent[1].method)
+        assert.is_false(sent[1].redirect)
+        assert.is_true(sent[1].probe)
+    end)
+
+    it("counts any answer short of a server error as the server being up", function()
+        for _idx, code in ipairs({ 200, 307, 401, 404 }) do
+            local api = api_with({ { code = code, headers = {}, body = "" } })
+            assert.is_true(api:ping(), "HTTP " .. code)
+        end
+    end)
+
+    it("reports a server error, which is what a proxy says when the server is down", function()
+        local api = api_with({ { code = 502, headers = {}, body = "Bad Gateway" } })
+        local ok, err = api:ping()
+        assert.is_nil(ok)
+        assert.are.equal("HTTP 502", err)
+    end)
+
+    it("passes on the transport's message and never retries", function()
+        local api, calls = api_with({ function() return nil, "connection refused" end })
+        local ok, err = api:ping()
+        assert.is_nil(ok)
+        assert.are.equal("connection refused", err)
+        assert.are.equal(1, #calls)
     end)
 end)

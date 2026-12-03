@@ -93,6 +93,22 @@ function ReadingState.from_kobo(server_state)
     }
 end
 
+-- Picks the ReadingState out of a decoded GET /v1/library/<uuid>/state body.
+-- calibre-web answers with a list holding the one state, as Kobo's own store
+-- does; a bare object is accepted too. Returns nil for anything without a
+-- LastModified, which newest-wins could not place.
+function ReadingState.from_state_response(decoded)
+    if type(decoded) ~= "table" then return nil end
+    local candidate = decoded[1]
+    if candidate == nil then
+        candidate = decoded
+    end
+    if type(candidate) ~= "table" or type(candidate.LastModified) ~= "string" then
+        return nil
+    end
+    return candidate
+end
+
 -- Newest-wins conflict resolution.
 -- Returns "push" (device newer), "pull" (server newer) or "noop".
 function ReadingState.resolve(local_state, server_state)

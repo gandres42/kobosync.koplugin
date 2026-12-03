@@ -328,6 +328,19 @@ function Browser.show(plugin)
     show_top(plugin, menu)
 end
 
+-- Runs fn unless a download from the browser is already under way, and marks
+-- one as under way meanwhile. Its server check waits without blocking, so the
+-- menu stays tappable; a second tap must not download and open a book twice.
+local function exclusively(plugin, fn)
+    if plugin.browser_busy then return end
+    plugin.browser_busy = true
+    local ok, err = pcall(fn)
+    plugin.browser_busy = false
+    if not ok then
+        error(err, 0)
+    end
+end
+
 -- Downloads a set of books chosen by hand -- a whole series, or the one book a
 -- row stands for when it belongs to none. The download mode is not consulted:
 -- asking for these is the decision it would otherwise be making.
@@ -345,10 +358,18 @@ function Browser.downloadBooks(plugin, menu, books, label, refresh)
         ok_text = _("Download"),
         ok_callback = function()
             NetworkMgr:runWhenOnline(function()
-                Trapper:wrap(function()
+                Trapper:wrap(function() exclusively(plugin, function()
+                    local api = plugin:getApi()
+                    -- Downloads run in this process; against a server that is
+                    -- down, each would hold the reader for its whole timeout.
+                    local up, down_err = api:ping()
+                    if not up then
+                        plugin:showServerUnreachable(down_err)
+                        return
+                    end
                     local state = plugin:getState()
                     local downloaded, failed =
-                        plugin:downloadPlanned(state, plugin:getApi(), plan)
+                        plugin:downloadPlanned(state, api, plan)
                     state:save()
                     local text = T(_("Kobo Sync: %1 downloaded."), downloaded)
                     if failed > 0 then
@@ -357,7 +378,7 @@ function Browser.downloadBooks(plugin, menu, books, label, refresh)
                     UIManager:show(InfoMessage:new{ text = text })
                     -- Redraw so the ticks and the series counts catch up.
                     if refresh then refresh() end
-                end)
+                end) end)
             end)
         end,
     })
@@ -380,13 +401,24 @@ function Browser.openBook(plugin, menu, book)
         })
         return
     end
-    NetworkMgr:runWhenOnline(function()
+    NetworkMgr:runWhenOnline(function() Trapper:wrap(function() exclusively(plugin, function()
+        local api = plugin:getApi()
+        -- As in downloadBooks: find out in seconds, off the UI thread, that
+        -- the server is down, before a download in this process waits it out.
+        local up, down_err = api:ping()
+        if not up then
+            plugin:showServerUnreachable(down_err)
+            return
+        end
+        -- Shown only now, right before the download blocks: during the check
+        -- above the UI still takes taps, and one would have dismissed it,
+        -- leaving the wait below with nothing on screen.
         local info = InfoMessage:new{
             text = T(_("Kobo Sync: downloading\n%1"), current.title or ""),
         }
         UIManager:show(info)
         UIManager:forceRePaint()
-        local ok, err = plugin:downloadBook(state, plugin:getApi(), {
+        local ok, err = plugin:downloadBook(state, api, {
             uuid = book.uuid,
             title = current.title,
             url = pick.Url,
@@ -405,7 +437,7 @@ function Browser.openBook(plugin, menu, book)
         UIManager:close(menu)
         local ReaderUI = require("apps/reader/readerui")
         ReaderUI:showReader(state:get_book(book.uuid).local_path)
-    end)
+    end) end) end)
 end
 
 return Browser

@@ -7,6 +7,8 @@ return {
         "%1 本書",
     ["%1 columns"] =
         "%1 欄",
+    ["%1 seconds"] =
+        "%1 秒",
     ["%1 series, %2 books"] =
         "%1 個系列，%2 本書",
     ["(downloaded only)"] =
@@ -29,8 +31,6 @@ return {
         "已下載：%1",
     ["Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser."] =
         "下載書庫中的每一本書，並在有新書時持續取得；首次同步時這代表整個書庫。關閉後，同步只更新目錄，書籍需在伺服器書庫瀏覽器中逐本下載。",
-    ["Every %1 minutes"] =
-        "每 %1 分鐘",
     ["Failed downloads: %1"] =
         "下載失敗：%1",
     ["Failed: %1"] =
@@ -67,6 +67,12 @@ return {
         "Kobo Sync：%1 個項目，第 %2 頁…",
     ["Kobo Sync: already synchronizing."] =
         "Kobo Sync：已在同步中。",
+    ["Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it."] =
+        "Kobo Sync：無法連線至伺服器。\n%1\n\n請確認伺服器正在執行，且本裝置能夠連線至它。",
+    ["Kobo Sync: contacting the server…"] =
+        "Kobo Sync：正在連線至伺服器…",
+    ["Kobo Sync: could not send reading progress: %1"] =
+        "Kobo Sync：無法傳送閱讀進度：%1",
     ["Kobo Sync: download %1 book(s) from “%2”?\n\n%3"] =
         "Kobo Sync：要從《%2》下載 %1 本書嗎？\n\n%3",
     ["Kobo Sync: download %1 book(s) to this device now?"] =
@@ -115,10 +121,6 @@ return {
         "重設",
     ["Reset sync"] =
         "重設同步",
-    ["Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself."] =
-        "僅在 Wi-Fi 已開啟時執行，且只重新整理目錄：自動執行絕不會開始下載，發現的刪除會保留到你下次手動同步時再詢問。",
-    ["Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes."] =
-        "裝置一連上網路就執行同樣的自動同步，而不是等待固定時間：只重新整理目錄；若五分鐘內仍無網路則放棄。",
     ["Save"] =
         "儲存",
     ["Search"] =
@@ -129,6 +131,10 @@ return {
         "搜尋：%1",
     ["Search…"] =
         "搜尋…",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
+        "裝置連上網路後傳送閱讀進度；若伺服器上有目前開啟書籍的較新位置，會詢問是否跳至該處。除非無法連線至伺服器或發生錯誤，否則不會顯示任何訊息。書庫本身只會在你要求時才同步。",
+    ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
+        "停止翻頁達這段時間後，將目前開啟書籍的閱讀位置傳送到伺服器。僅在 Wi-Fi 已開啟時執行，且從不顯示訊息；未能傳送的位置會在之後的同步中送出。",
     ["Server: %1"] =
         "伺服器：%1",
     ["Set server URL"] =
@@ -141,10 +147,8 @@ return {
         "留在此處",
     ["Stop synchronizing"] =
         "停止同步",
-    ["Sync automatically: every %1 minutes"] =
-        "自動同步：每 %1 分鐘",
-    ["Sync automatically: off"] =
-        "自動同步：關閉",
+    ["Sync reading progress after page turns: %1"] =
+        "翻頁後同步閱讀進度：%1",
     ["Sync when KOReader starts: %1"] =
         "KOReader 啟動時同步：%1",
     ["Synchronize now"] =
@@ -153,8 +157,6 @@ return {
         "與自架 Kobo Sync 伺服器同步書庫與閱讀進度 ",
     ["Text list"] =
         "文字清單",
-    ["Upload reading progress when closing a book: %1"] =
-        "關閉書籍時上傳閱讀進度：%1",
     ["cannot write to the cover cache"] =
         "無法寫入封面快取",
     ["never"] =

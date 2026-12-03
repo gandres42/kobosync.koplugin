@@ -7,6 +7,8 @@ return {
         "%1 เล่ม",
     ["%1 columns"] =
         "%1 คอลัมน์",
+    ["%1 seconds"] =
+        "%1 วินาที",
     ["%1 series, %2 books"] =
         "%1 ชุด, %2 เล่ม",
     ["(downloaded only)"] =
@@ -29,8 +31,6 @@ return {
         "ดาวน์โหลดแล้ว: %1",
     ["Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser."] =
         "ดาวน์โหลดหนังสือทุกเล่มในคลังและดึงเล่มใหม่เมื่อมีเพิ่ม การซิงค์ครั้งแรกจึงหมายถึงทั้งคลัง เมื่อปิดไว้ การซิงค์จะอัปเดตเฉพาะรายการหนังสือ และดาวน์โหลดทีละเล่มจากหน้าเรียกดูคลังบนเซิร์ฟเวอร์",
-    ["Every %1 minutes"] =
-        "ทุก %1 นาที",
     ["Failed downloads: %1"] =
         "ดาวน์โหลดล้มเหลว: %1",
     ["Failed: %1"] =
@@ -67,6 +67,12 @@ return {
         "Kobo Sync: %1 รายการ หน้า %2…",
     ["Kobo Sync: already synchronizing."] =
         "Kobo Sync: กำลังซิงค์อยู่แล้ว",
+    ["Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it."] =
+        "Kobo Sync: เชื่อมต่อเซิร์ฟเวอร์ไม่ได้\n%1\n\nตรวจสอบว่าเซิร์ฟเวอร์ทำงานอยู่ และเครื่องนี้เข้าถึงเซิร์ฟเวอร์ได้",
+    ["Kobo Sync: contacting the server…"] =
+        "Kobo Sync: กำลังติดต่อเซิร์ฟเวอร์…",
+    ["Kobo Sync: could not send reading progress: %1"] =
+        "Kobo Sync: ส่งความคืบหน้าการอ่านไม่ได้: %1",
     ["Kobo Sync: download %1 book(s) from “%2”?\n\n%3"] =
         "Kobo Sync: ดาวน์โหลด %1 เล่มจาก “%2” หรือไม่?\n\n%3",
     ["Kobo Sync: download %1 book(s) to this device now?"] =
@@ -115,10 +121,6 @@ return {
         "รีเซ็ต",
     ["Reset sync"] =
         "รีเซ็ตการซิงค์",
-    ["Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself."] =
-        "ทำงานเฉพาะเมื่อเปิด Wi-Fi อยู่แล้ว และรีเฟรชเฉพาะรายการหนังสือเท่านั้น การทำงานอัตโนมัติจะไม่เริ่มดาวน์โหลด และรายการที่ถูกลบจะรอจนกว่าคุณจะสั่งซิงค์ด้วยตนเองครั้งถัดไป",
-    ["Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes."] =
-        "เริ่มการซิงค์อัตโนมัติแบบเดียวกันทันทีที่เครื่องออนไลน์ แทนที่จะรอตามเวลาที่กำหนดไว้ตายตัว โดยรีเฟรชเฉพาะรายการหนังสือ และจะยกเลิกหากยังไม่มีเครือข่ายภายในห้านาที",
     ["Save"] =
         "บันทึก",
     ["Search"] =
@@ -129,6 +131,10 @@ return {
         "ค้นหา: %1",
     ["Search…"] =
         "ค้นหา…",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
+        "ส่งความคืบหน้าการอ่านทันทีที่เครื่องออนไลน์ และเสนอให้ข้ามไปยังตำแหน่งที่ใหม่กว่าซึ่งเซิร์ฟเวอร์มีสำหรับหนังสือที่เปิดอยู่ จะไม่แสดงข้อความใดๆ เว้นแต่ติดต่อเซิร์ฟเวอร์ไม่ได้หรือเกิดข้อผิดพลาด ส่วนคลังหนังสือจะซิงค์เฉพาะเมื่อคุณสั่งเท่านั้น",
+    ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
+        "ส่งตำแหน่งการอ่านของหนังสือที่เปิดอยู่ไปยังเซิร์ฟเวอร์ เมื่อคุณหยุดพลิกหน้าครบระยะเวลานี้ ทำงานเฉพาะเมื่อเปิด Wi-Fi อยู่แล้วและจะไม่แสดงข้อความใดๆ ตำแหน่งที่ส่งไม่สำเร็จจะถูกส่งไปพร้อมการซิงค์ครั้งถัดไป",
     ["Server: %1"] =
         "เซิร์ฟเวอร์: %1",
     ["Set server URL"] =
@@ -141,10 +147,8 @@ return {
         "อยู่ต่อ",
     ["Stop synchronizing"] =
         "หยุดการซิงค์",
-    ["Sync automatically: every %1 minutes"] =
-        "ซิงค์อัตโนมัติ: ทุก %1 นาที",
-    ["Sync automatically: off"] =
-        "ซิงค์อัตโนมัติ: ปิด",
+    ["Sync reading progress after page turns: %1"] =
+        "ซิงค์ความคืบหน้าการอ่านหลังพลิกหน้า: %1",
     ["Sync when KOReader starts: %1"] =
         "ซิงค์เมื่อเปิด KOReader: %1",
     ["Synchronize now"] =
@@ -153,8 +157,6 @@ return {
         "ซิงค์คลังหนังสือและความคืบหน้าการอ่านกับเซิร์ฟเวอร์ Kobo Sync ที่คุณโฮสต์เอง ",
     ["Text list"] =
         "รายการแบบข้อความ",
-    ["Upload reading progress when closing a book: %1"] =
-        "อัปโหลดความคืบหน้าการอ่านเมื่อปิดหนังสือ: %1",
     ["cannot write to the cover cache"] =
         "เขียนลงแคชปกหนังสือไม่ได้",
     ["never"] =

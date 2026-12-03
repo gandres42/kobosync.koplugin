@@ -7,6 +7,8 @@ return {
         "%1 كتاب",
     ["%1 columns"] =
         "%1 أعمدة",
+    ["%1 seconds"] =
+        "%1 ثانية",
     ["%1 series, %2 books"] =
         "%1 سلسلة، %2 كتاب",
     ["(downloaded only)"] =
@@ -29,8 +31,6 @@ return {
         "تم التنزيل: %1",
     ["Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser."] =
         "ينزّل كل كتاب في المكتبة ويجلب الجديد فور وصوله؛ في المزامنة الأولى يعني ذلك المكتبة بأكملها. عند التعطيل تُحدِّث المزامنة الفهرس فقط، وتُنزَّل الكتب واحدًا تلو الآخر من متصفح مكتبة الخادم.",
-    ["Every %1 minutes"] =
-        "كل %1 دقيقة",
     ["Failed downloads: %1"] =
         "تنزيلات فاشلة: %1",
     ["Failed: %1"] =
@@ -67,6 +67,12 @@ return {
         "Kobo Sync: %1 عنصر، صفحة %2…",
     ["Kobo Sync: already synchronizing."] =
         "Kobo Sync: المزامنة جارية بالفعل.",
+    ["Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it."] =
+        "Kobo Sync: تعذّر الوصول إلى الخادم.\n%1\n\nتحقق من أنه يعمل وأن هذا الجهاز يستطيع الوصول إليه.",
+    ["Kobo Sync: contacting the server…"] =
+        "Kobo Sync: جارٍ الاتصال بالخادم…",
+    ["Kobo Sync: could not send reading progress: %1"] =
+        "Kobo Sync: تعذّر إرسال تقدم القراءة: %1",
     ["Kobo Sync: download %1 book(s) from “%2”?\n\n%3"] =
         "Kobo Sync: هل تنزّل %1 كتاب من «%2»؟\n\n%3",
     ["Kobo Sync: download %1 book(s) to this device now?"] =
@@ -115,10 +121,6 @@ return {
         "إعادة تعيين",
     ["Reset sync"] =
         "إعادة تعيين المزامنة",
-    ["Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself."] =
-        "لا تعمل إلا عندما تكون شبكة Wi-Fi مفعّلة بالفعل، وتحدّث الفهرس فقط: التشغيل التلقائي لا يبدأ أي تنزيل، وما يجده من عمليات حذف يُؤجَّل إلى المزامنة التالية التي تبدأها بنفسك.",
-    ["Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes."] =
-        "يشغّل المزامنة التلقائية نفسها فور اتصال الجهاز بالشبكة بدلاً من انتظار مدة ثابتة: الفهرس فقط، ويُصرف النظر عنها إذا لم تظهر الشبكة خلال خمس دقائق.",
     ["Save"] =
         "حفظ",
     ["Search"] =
@@ -129,6 +131,10 @@ return {
         "بحث: %1",
     ["Search…"] =
         "بحث…",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
+        "يرسل تقدم القراءة فور اتصال الجهاز بالشبكة، ويعرض الانتقال إلى موضع أحدث لدى الخادم للكتاب المفتوح. لا يُظهر أي رسالة إلا إذا تعذّر الوصول إلى الخادم أو فشل أمر ما. أما المكتبة نفسها فلا تُزامَن إلا عندما تطلب ذلك.",
+    ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
+        "يرسل موضع القراءة في الكتاب المفتوح إلى الخادم بعد أن تتوقف عن تقليب الصفحات طوال هذه المدة. لا يعمل إلا عندما تكون شبكة Wi-Fi مفعّلة بالفعل ولا يُظهر أي رسالة؛ والموضع الذي تعذّر إرساله يُرسَل مع مزامنة لاحقة.",
     ["Server: %1"] =
         "الخادم: %1",
     ["Set server URL"] =
@@ -141,10 +147,8 @@ return {
         "البقاء",
     ["Stop synchronizing"] =
         "إيقاف المزامنة",
-    ["Sync automatically: every %1 minutes"] =
-        "مزامنة تلقائية: كل %1 دقيقة",
-    ["Sync automatically: off"] =
-        "مزامنة تلقائية: معطّلة",
+    ["Sync reading progress after page turns: %1"] =
+        "مزامنة تقدم القراءة بعد تقليب الصفحات: %1",
     ["Sync when KOReader starts: %1"] =
         "المزامنة عند بدء تشغيل KOReader: %1",
     ["Synchronize now"] =
@@ -153,8 +157,6 @@ return {
         "يزامن المكتبة وتقدم القراءة مع خادم Kobo Sync مُستضاف ذاتيًا ",
     ["Text list"] =
         "قائمة نصية",
-    ["Upload reading progress when closing a book: %1"] =
-        "رفع تقدم القراءة عند إغلاق كتاب: %1",
     ["cannot write to the cover cache"] =
         "تعذّرت الكتابة في ذاكرة الأغلفة",
     ["never"] =

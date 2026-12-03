@@ -7,6 +7,8 @@ return {
         "%1 boeken",
     ["%1 columns"] =
         "%1 kolommen",
+    ["%1 seconds"] =
+        "%1 seconden",
     ["%1 series, %2 books"] =
         "%1 reeksen, %2 boeken",
     ["(downloaded only)"] =
@@ -29,8 +31,6 @@ return {
         "Gedownload: %1",
     ["Downloads every book in the library and fetches new ones as they arrive; on a first sync that means the whole library. When disabled, syncing only updates the catalog and books are downloaded one at a time from the server library browser."] =
         "Downloadt elk boek in de bibliotheek en haalt nieuwe op zodra ze verschijnen; bij een eerste synchronisatie betekent dat de hele bibliotheek. Uitgeschakeld werkt synchronisatie alleen de catalogus bij en worden boeken één voor één opgehaald via de serverbibliotheek.",
-    ["Every %1 minutes"] =
-        "Elke %1 minuten",
     ["Failed downloads: %1"] =
         "Mislukte downloads: %1",
     ["Failed: %1"] =
@@ -67,6 +67,12 @@ return {
         "Kobo Sync: %1 items, pagina %2…",
     ["Kobo Sync: already synchronizing."] =
         "Kobo Sync: er wordt al gesynchroniseerd.",
+    ["Kobo Sync: cannot reach the server.\n%1\n\nCheck that it is running and that this device can reach it."] =
+        "Kobo Sync: kan de server niet bereiken.\n%1\n\nControleer of de server draait en of dit apparaat hem kan bereiken.",
+    ["Kobo Sync: contacting the server…"] =
+        "Kobo Sync: contact maken met de server…",
+    ["Kobo Sync: could not send reading progress: %1"] =
+        "Kobo Sync: kon leesvoortgang niet verzenden: %1",
     ["Kobo Sync: download %1 book(s) from “%2”?\n\n%3"] =
         "Kobo Sync: %1 boek(en) uit “%2” downloaden?\n\n%3",
     ["Kobo Sync: download %1 book(s) to this device now?"] =
@@ -115,10 +121,6 @@ return {
         "Herstellen",
     ["Reset sync"] =
         "Synchronisatie herstellen",
-    ["Runs only while Wi-Fi is already on, and only refreshes the catalog: an unattended run never starts downloads, and deletions it finds are held until the next sync you start yourself."] =
-        "Draait alleen als wifi al aan staat en werkt alleen de catalogus bij: een automatische ronde start nooit downloads, en gevonden verwijderingen wachten op de volgende synchronisatie die u zelf start.",
-    ["Runs the same unattended sync once the device is online, rather than after a fixed wait: catalog only, and given up on if the network has not appeared within five minutes."] =
-        "Draait dezelfde automatische synchronisatie zodra het apparaat online is in plaats van na een vaste wachttijd: alleen de catalogus, en opgegeven als het netwerk binnen vijf minuten niet verschijnt.",
     ["Save"] =
         "Opslaan",
     ["Search"] =
@@ -129,6 +131,10 @@ return {
         "Zoeken: %1",
     ["Search…"] =
         "Zoeken…",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
+        "Verzendt de leesvoortgang zodra het apparaat online is en biedt aan naar een nieuwere positie te springen als de server die voor het geopende boek heeft. Meldt niets, tenzij de server onbereikbaar is of er iets misgaat. De bibliotheek zelf wordt alleen gesynchroniseerd als u daarom vraagt.",
+    ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
+        "Verzendt de leespositie van het geopende boek naar de server zodra u zo lang niet meer hebt omgebladerd. Werkt alleen als wifi al aan staat en toont nooit een melding; een positie die niet verzonden kon worden, gaat mee met een latere synchronisatie.",
     ["Server: %1"] =
         "Server: %1",
     ["Set server URL"] =
@@ -141,10 +147,8 @@ return {
         "Blijven",
     ["Stop synchronizing"] =
         "Synchronisatie stoppen",
-    ["Sync automatically: every %1 minutes"] =
-        "Automatisch synchroniseren: elke %1 minuten",
-    ["Sync automatically: off"] =
-        "Automatisch synchroniseren: uit",
+    ["Sync reading progress after page turns: %1"] =
+        "Leesvoortgang synchroniseren na omslaan: %1",
     ["Sync when KOReader starts: %1"] =
         "Synchroniseren bij starten van KOReader: %1",
     ["Synchronize now"] =
@@ -153,8 +157,6 @@ return {
         "Synchroniseert bibliotheek en leesvoortgang met een zelfgehoste Kobo Sync-server ",
     ["Text list"] =
         "Tekstlijst",
-    ["Upload reading progress when closing a book: %1"] =
-        "Leesvoortgang uploaden bij het sluiten van een boek: %1",
     ["cannot write to the cover cache"] =
         "kan niet naar de omslagcache schrijven",
     ["never"] =

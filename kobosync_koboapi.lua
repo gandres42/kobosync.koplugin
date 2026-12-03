@@ -48,12 +48,15 @@ local function get_header(headers, name)
     return nil
 end
 
-function KoboApi:_request_json(method, path, body)
+function KoboApi:_request_json(method, path, body, no_redirect)
     local req = {
         url = self.base_url .. path,
         method = method,
         headers = { ["Accept"] = "application/json" },
     }
+    if no_redirect then
+        req.redirect = false
+    end
     if body ~= nil then
         req.body = self.json.encode(body)
         req.headers["Content-Type"] = "application/json"
@@ -135,13 +138,46 @@ function KoboApi:sync(synctoken, on_page)
     return nil, "sync did not terminate after " .. MAX_SYNC_PAGES .. " pages", token
 end
 
+-- Asks whether the server is there at all, before a sync commits to requests
+-- whose timeouts are sized for a server that is slow rather than gone. The
+-- request is marked `probe` so the transport can give up quickly.
+--
+-- It goes to the bare prefix rather than a real endpoint: calibre-web answers
+-- that at once without touching its database, where /v1/initialization may
+-- first make its own request to Kobo's store. With the store proxy enabled the
+-- answer is a redirect to Kobo, so redirects are not followed: any answer
+-- proves the server is up. Only a 5xx counts against it, since that is what a
+-- reverse proxy sends when the server behind it is down.
+--
+-- Returns true, or nil and a message.
+function KoboApi:ping()
+    local resp, err = self.sync_request({
+        url = self.base_url .. "/",
+        method = "GET",
+        headers = {},
+        redirect = false,
+        probe = true,
+    })
+    if not resp then
+        return nil, err or "network error"
+    end
+    if resp.code >= 500 then
+        return nil, "HTTP " .. tostring(resp.code)
+    end
+    return true
+end
+
 -- Resource endpoint; carries the cover image URL template among other hosts.
 function KoboApi:get_initialization()
     return self:_request_json("GET", "/v1/initialization")
 end
 
+-- Not redirected: calibre-web with its Kobo store proxy on answers a book it
+-- does not know with a redirect to Kobo's store, whose refusal of a stranger
+-- (401) would read as this server refusing our token. The redirect comes back
+-- as "HTTP 307" instead, which callers take as "no state here".
 function KoboApi:get_state(book_uuid)
-    return self:_request_json("GET", "/v1/library/" .. book_uuid .. "/state")
+    return self:_request_json("GET", "/v1/library/" .. book_uuid .. "/state", nil, true)
 end
 
 -- reading_state is a complete ReadingState object (with EntitlementId).
