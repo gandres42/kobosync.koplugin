@@ -1076,7 +1076,7 @@ function KoboSync:doSync()
     -- server state included, so the check needs no request of its own.
     local run = { fresh = true }
     self:checkOpenBook(state, api, run)
-    local pushed, pulled = self:applyReadingStates(state, api, run)
+    local pushed, pulled, progress_failed, progress_err = self:applyReadingStates(state, api, run)
     state:save()
     self:hideSyncIndicator()
 
@@ -1105,12 +1105,14 @@ function KoboSync:doSync()
         self:confirmDeletions(state, candidates, function()
             state:clear_pending_deletions()
             state:save()
-            self:reportSync(result, downloaded, failed, pushed, pulled, missing)
+            self:reportSync(result, downloaded, failed, pushed, pulled, missing,
+                progress_failed > 0 and (progress_err or _("unknown error")) or nil)
         end)
     end)
 end
 
-function KoboSync:reportSync(result, downloaded, failed, pushed, pulled, missing)
+-- progress_err: why reading progress that is still queued was not sent.
+function KoboSync:reportSync(result, downloaded, failed, pushed, pulled, missing, progress_err)
     local lines = {
         T(_("Kobo Sync finished.\nNew: %1  Changed: %2"), result.new, result.changed),
     }
@@ -1125,6 +1127,9 @@ function KoboSync:reportSync(result, downloaded, failed, pushed, pulled, missing
     end
     if pushed > 0 or pulled > 0 then
         table.insert(lines, T(_("Reading progress: %1 sent, %2 received"), pushed, pulled))
+    end
+    if progress_err then
+        table.insert(lines, T(_("Kobo Sync: could not send reading progress: %1"), progress_err))
     end
     -- The sync as a whole has one timestamp, taken when the catalog finished.
     table.insert(lines, T(_("Last synced: %1"), self:lastSyncText()))

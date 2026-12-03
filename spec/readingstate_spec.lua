@@ -28,12 +28,11 @@ describe("ReadingState.to_kobo", function()
         assert.are.equal("2026-07-25T10:00:00Z", out.PriorityTimestamp)
     end)
 
-    it("always includes the Statistics key (server rejects its absence with 400)", function()
+    it("sends no partial Statistics (calibre-web refuses one with 400)", function()
         local out = ReadingState.to_kobo("u1", {
             percent = 0.1, status = "reading", modified_time = now,
         })
-        assert.is_table(out.Statistics)
-        assert.are.equal("2026-07-25T10:00:00Z", out.Statistics.LastModified)
+        assert.is_nil(out.Statistics)
     end)
 
     it("maps complete to Finished and abandoned to Reading", function()

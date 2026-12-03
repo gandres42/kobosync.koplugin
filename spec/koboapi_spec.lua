@@ -142,6 +142,62 @@ describe("KoboApi reading state", function()
         assert.are.equal("Success", result.RequestResult)
     end)
 
+    -- calibre-web's PUT handler indexes these keys: absent, or a Statistics
+    -- without both minute counts, is a KeyError and an HTTP 400.
+    local function raw_put(state)
+        local api, calls = api_with({ { code = 200, headers = {}, body = "{}" } })
+        api:put_state("uuid-1", state)
+        return calls[1].body
+    end
+
+    it("sends the keys calibre-web requires as null when there is nothing for them", function()
+        local body = raw_put({
+            EntitlementId = "uuid-1",
+            StatusInfo = { Status = "Reading" },
+            CurrentBookmark = { ProgressPercent = 40, ContentSourceProgressPercent = 40 },
+        })
+        assert.truthy(body:find('"Statistics":null', 1, true))
+        assert.truthy(body:find('"Location":null', 1, true))
+        local sent = json.decode(body).ReadingStates[1]
+        assert.are.equal(40, sent.CurrentBookmark.ProgressPercent)
+    end)
+
+    it("replaces a partial Statistics queued by older versions with null", function()
+        local body = raw_put({
+            EntitlementId = "uuid-1",
+            StatusInfo = { Status = "Reading" },
+            CurrentBookmark = { ProgressPercent = 40 },
+            Statistics = { LastModified = "2026-07-25T10:00:00Z" },
+        })
+        assert.truthy(body:find('"Statistics":null', 1, true))
+    end)
+
+    it("sends null for a missing bookmark or status", function()
+        local body = raw_put({ EntitlementId = "uuid-1" })
+        assert.truthy(body:find('"CurrentBookmark":null', 1, true))
+        assert.truthy(body:find('"StatusInfo":null', 1, true))
+    end)
+
+    it("keeps a complete Statistics and a server Location as they are", function()
+        local loc = { Value = "span#kobo.5.1", Type = "KoboSpan", Source = "x.html" }
+        local state = {
+            EntitlementId = "uuid-1",
+            StatusInfo = { Status = "Reading" },
+            CurrentBookmark = { ProgressPercent = 40, Location = loc },
+            Statistics = { SpentReadingMinutes = 3, RemainingTimeMinutes = 7 },
+        }
+        local sent = json.decode(raw_put(state)).ReadingStates[1]
+        assert.are.same(loc, sent.CurrentBookmark.Location)
+        assert.are.same({ SpentReadingMinutes = 3, RemainingTimeMinutes = 7 }, sent.Statistics)
+    end)
+
+    it("does not modify the state it was given", function()
+        local state = { EntitlementId = "uuid-1", CurrentBookmark = { ProgressPercent = 40 } }
+        raw_put(state)
+        assert.is_nil(state.Statistics)
+        assert.is_nil(state.CurrentBookmark.Location)
+    end)
+
     it("propagates HTTP errors", function()
         local api = select(1, api_with({ { code = 401, headers = {}, body = "" } }))
         local state, err = api:get_state("uuid-1")

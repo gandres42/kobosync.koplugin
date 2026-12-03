@@ -180,10 +180,42 @@ function KoboApi:get_state(book_uuid)
     return self:_request_json("GET", "/v1/library/" .. book_uuid .. "/state", nil, true)
 end
 
+-- calibre-web and Calibre-Web Automated index the parts of a ReadingState
+-- rather than looking them up, so a part we have nothing for must still be
+-- there, as null: a missing key is a KeyError, answered with HTTP 400. So is a
+-- Statistics without both minute counts, since a present one is read in full,
+-- and a bookmark without Location (calibre-web only). Null leaves the server's
+-- own value alone. Done on a copy at send time so that states already queued
+-- in an older shape go out right too.
+local function wire_state(reading_state, null)
+    if null == nil then return reading_state end
+    local out = {}
+    for k, v in pairs(reading_state) do out[k] = v end
+    local stats = out.Statistics
+    if type(stats) ~= "table" or stats.SpentReadingMinutes == nil
+            or stats.RemainingTimeMinutes == nil then
+        out.Statistics = null
+    end
+    if type(out.CurrentBookmark) == "table" then
+        if out.CurrentBookmark.Location == nil then
+            local bookmark = {}
+            for k, v in pairs(out.CurrentBookmark) do bookmark[k] = v end
+            bookmark.Location = null
+            out.CurrentBookmark = bookmark
+        end
+    elseif out.CurrentBookmark == nil then
+        out.CurrentBookmark = null
+    end
+    if out.StatusInfo == nil then
+        out.StatusInfo = null
+    end
+    return out
+end
+
 -- reading_state is a complete ReadingState object (with EntitlementId).
 function KoboApi:put_state(book_uuid, reading_state)
     return self:_request_json("PUT", "/v1/library/" .. book_uuid .. "/state",
-        { ReadingStates = { reading_state } })
+        { ReadingStates = { wire_state(reading_state, self.json.null) } })
 end
 
 -- Streams a book file to sink(chunk). url comes from BookMetadata.DownloadUrls

@@ -72,12 +72,9 @@ function ReadingState.to_kobo(uuid, local_state, server_state)
             Status = status_to_kobo(local_state.status, local_state.percent),
         },
         CurrentBookmark = bookmark,
-        -- calibre-web requires the Statistics key to be present (KeyError
-        -- -> HTTP 400 otherwise); we have no time stats, so send the bare
-        -- minimum and let the server keep its own values.
-        Statistics = {
-            LastModified = iso,
-        },
+        -- No Statistics: there are no reading-time figures to send, and a
+        -- partial object is refused with HTTP 400. KoboApi:put_state sends
+        -- it as null, which the server requires and leaves alone.
     }
 end
 
