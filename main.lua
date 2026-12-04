@@ -101,11 +101,14 @@ local function http_request(req)
     return { code = code, headers = headers, body = table.concat(pieces) }
 end
 
--- A sync at launch waits for the device to be online rather than for a fixed
--- delay: the wait that matters is the network coming up, and how long that
--- takes is not something a constant can know. Declared above init, which reads
--- these: a file-level local is not in scope for a function defined earlier.
+-- The sync at launch starts as soon as KOReader is up. Without a network it
+-- looks again every so often rather than waiting a fixed delay: the wait that
+-- matters is the network coming up, and how long that takes is not something a
+-- constant can know. Declared above init, which reads these: a file-level local
+-- is not in scope for a function defined earlier.
 local STARTUP_SYNC_POLL_SECONDS = 10
+-- Behind another sync it only has a few seconds to wait at most.
+local STARTUP_SYNC_BUSY_RETRY_SECONDS = 1
 -- Stop looking after this long; page turns send progress from then on.
 local STARTUP_SYNC_GIVE_UP_SECONDS = 300
 
@@ -123,6 +126,9 @@ local DEFAULT_PAGE_SYNC_DELAY = 5
 local PAGE_SYNC_BACKOFF_FIRST = 60
 local PAGE_SYNC_BACKOFF_MAX = 1800
 
+-- How long the launch sync's "Sync complete" stays in the corner.
+local SYNC_COMPLETE_SECONDS = 3
+
 -- KOReader builds a fresh plugin instance for the file manager and for every
 -- book it opens, and drops the old one -- while a sync it started may still be
 -- running, since syncs no longer cover the screen. So whatever a sync touches
@@ -134,6 +140,9 @@ local PAGE_SYNC_BACKOFF_MAX = 1800
 --   progress_syncing  -- a background progress sync is running
 --   sync_cancelled    -- the user asked the manual sync to stop
 --   backoff_until, backoff -- see PAGE_SYNC_BACKOFF_FIRST
+--   indicator         -- the bottom-left SyncIndicator on screen, if any: one
+--                        for every sync, so a manual sync and the launch sync
+--                        never stack two in the corner
 --   open              -- the book open in the reader, while it is one from
 --                        the catalog: { plugin, uuid, file, checked, held }.
 --                        A sync from any instance needs it to leave that
@@ -148,9 +157,13 @@ local shared = {
     sync_cancelled = false,
     backoff_until = 0,
     backoff = 0,
+    indicator = nil,
     open = nil,
 }
 local startup_sync_started = false
+-- The launch sync is waiting to run. The sync a book starts as it opens leaves
+-- the server to it meanwhile: it would only make the launch sync wait.
+local launch_sync_pending = false
 local live = nil
 
 function KoboSync:init()
@@ -191,30 +204,48 @@ function KoboSync:init()
     end
 end
 
--- Waits for the network before the launch sync, instead of guessing at a delay.
+-- Runs the launch sync as soon as KOReader is up, or once the network is.
 -- Nothing here brings Wi-Fi up; it only notices when it is there.
+--
+-- The first try is on the next tick rather than right here: a book opened at
+-- launch finishes opening first, so the sync can check it. Whether the device
+-- is online is the cheap isConnected, not isOnline, whose DNS lookup would hold
+-- up the UI thread while KOReader starts; the sync's own ping, in a subprocess,
+-- finds out within seconds whether the server answers.
 function KoboSync:syncWhenOnline()
+    launch_sync_pending = true
     local waited = 0
     local function attempt()
+        local wait = STARTUP_SYNC_POLL_SECONDS
         -- Whichever instance is on screen now does the sync: opening a book
         -- while this waits replaces the instance that started it.
         local plugin = live
         if plugin then
             -- Re-read the settings each time: the sync may have been turned
             -- off, or the server forgotten, while this was waiting.
-            if not plugin.sync_on_start or not plugin.server_url then return end
-            -- A sync already running makes this one wait for the next poll
-            -- rather than be dropped.
-            if NetworkMgr:isOnline() and plugin:runProgressSync(true) then
+            if not plugin.sync_on_start or not plugin.server_url then
+                launch_sync_pending = false
                 return
             end
+            if NetworkMgr:isConnected() then
+                -- A sync already running makes this one wait its turn rather
+                -- than be dropped.
+                if plugin:runProgressSync(true) then
+                    launch_sync_pending = false
+                    return
+                end
+                wait = STARTUP_SYNC_BUSY_RETRY_SECONDS
+            end
         end
-        waited = waited + STARTUP_SYNC_POLL_SECONDS
+        waited = waited + wait
         if waited < STARTUP_SYNC_GIVE_UP_SECONDS then
-            UIManager:scheduleIn(STARTUP_SYNC_POLL_SECONDS, attempt)
+            UIManager:scheduleIn(wait, attempt)
+        else
+            logger.info("KoboSync: launch sync: no network, given up")
+            launch_sync_pending = false
         end
     end
-    UIManager:scheduleIn(STARTUP_SYNC_POLL_SECONDS, attempt)
+    UIManager:nextTick(attempt)
 end
 
 -- Runs a reading progress sync in the background: at launch, when a book
@@ -223,10 +254,11 @@ end
 --
 -- One that is not the launch sync is silent whatever happens -- it comes round
 -- every few pages and must never put a message in front of the book. The one
--- at launch speaks up only when it fails, since otherwise nobody would find
--- out. Either may still offer the jump to a newer server position for the open
--- book: that question used to be asked as the book opened, from what the last
--- full sync knew, and is now asked once the server has actually been asked.
+-- at launch shows that it is running in the corner, then that it finished,
+-- and puts up a message only when it fails. Either may still offer the jump
+-- to a newer server position for the open book: that question used to be
+-- asked as the book opened, from what the last full sync knew, and is now
+-- asked once the server has actually been asked.
 --
 -- Returns false when another sync was already running and nothing started.
 function KoboSync:runProgressSync(startup)
@@ -240,13 +272,23 @@ function KoboSync:runProgressSync(startup)
     end
     shared.progress_syncing = true
     Trapper:wrap(function()
-        local ok, err = pcall(function() self:syncProgress(startup) end)
+        local indicator = startup and self:showSyncIndicator(_("Syncing with Kobo…"))
+        -- `result` is whether it went through, or the error it raised.
+        local ok, result = pcall(function() return self:syncProgress(startup) end)
         shared.progress_syncing = false
+        if indicator then
+            -- Left alone if a manual sync has put up its own meanwhile.
+            if ok and result and shared.indicator == indicator then
+                self:showSyncIndicator(_("Sync complete"), SYNC_COMPLETE_SECONDS)
+            else
+                self:hideSyncIndicator(indicator)
+            end
+        end
         if not ok then
-            logger.warn("KoboSync: progress sync failed:", err)
+            logger.warn("KoboSync: progress sync failed:", result)
             if startup then
                 UIManager:show(InfoMessage:new{
-                    text = T(_("Kobo Sync failed: %1"), tostring(err)),
+                    text = T(_("Kobo Sync failed: %1"), tostring(result)),
                 })
             end
         end
@@ -324,6 +366,7 @@ local function is_auth_refusal(err)
     return err == "HTTP 401" or err == "HTTP 403"
 end
 
+-- Returns true when a launch sync went through without a problem to report.
 function KoboSync:syncProgress(startup)
     local state = self:getState()
     local api = self:getApi()
@@ -375,6 +418,9 @@ function KoboSync:syncProgress(startup)
         UIManager:show(InfoMessage:new{
             text = T(_("Kobo Sync: could not send reading progress: %1"), fail_err or _("unknown error")),
         })
+    else
+        logger.info("KoboSync: launch sync:", pushed, "sent,", pulled, "received")
+        return true
     end
 end
 
@@ -728,16 +774,28 @@ end
 -- A message in the corner for as long as the walk runs. A toast would say the
 -- same thing but vanish after a couple of seconds, leaving no sign that
 -- anything is still going on.
-function KoboSync:showSyncIndicator(text)
+-- Replaces whatever indicator is up. With `seconds`, it takes itself down
+-- after that long unless something has replaced it meanwhile. Returns the
+-- indicator, for hideSyncIndicator.
+function KoboSync:showSyncIndicator(text, seconds)
     self:hideSyncIndicator()
-    self.sync_indicator = SyncIndicator:new{ text = text }
-    UIManager:show(self.sync_indicator)
+    local indicator = SyncIndicator:new{ text = text }
+    shared.indicator = indicator
+    UIManager:show(indicator)
+    if seconds then
+        UIManager:scheduleIn(seconds, function()
+            self:hideSyncIndicator(indicator)
+        end)
+    end
+    return indicator
 end
 
-function KoboSync:hideSyncIndicator()
-    if self.sync_indicator then
-        UIManager:close(self.sync_indicator)
-        self.sync_indicator = nil
+-- With `only`, leaves alone an indicator some other sync put up since.
+function KoboSync:hideSyncIndicator(only)
+    local indicator = shared.indicator
+    if indicator and (only == nil or only == indicator) then
+        UIManager:close(indicator)
+        shared.indicator = nil
     end
 end
 
@@ -895,9 +953,9 @@ function KoboSync:addToMainMenu(menu_items)
                     return T(_("Sync when KOReader starts: %1"), self:onOffText(self.sync_on_start))
                 end,
                 help_text = _("Sends reading progress once the device is online, and offers to "
-                    .. "jump to a newer position the server has for the open book. Says "
-                    .. "nothing unless the server cannot be reached or something fails. The "
-                    .. "library itself is only synchronized when you ask for it."),
+                    .. "jump to a newer position the server has for the open book. Shows in "
+                    .. "the corner while it runs, and says so if it fails. The library itself "
+                    .. "is only synchronized when you ask for it."),
                 keep_menu_open = true,
                 callback = function(touchmenu_instance)
                     self.sync_on_start = not self.sync_on_start
@@ -1505,9 +1563,10 @@ function KoboSync:onReaderReady()
     end
     shared.open = { plugin = self, uuid = uuid, file = file, checked = false, held = false }
     -- What the last full sync knew, at once; then, if page turns are synced,
-    -- what the server says now.
+    -- what the server says now. A launch sync about to run asks it anyway.
     self:considerServerProgress()
-    if self.page_sync_delay > 0 and self.server_url and may_contact_server() then
+    if self.page_sync_delay > 0 and self.server_url and not launch_sync_pending
+            and may_contact_server() then
         self:runProgressSync(false)
     end
 end

@@ -131,8 +131,8 @@ return {
         "検索: %1",
     ["Search…"] =
         "検索…",
-    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
-        "デバイスがオンラインになると読書進捗を送信し、開いている本についてサーバーに、より新しい位置があれば、そこへ移動するか確認します。サーバーに接続できない場合やエラーが発生した場合を除き、何も表示しません。ライブラリ自体は、指示したときにのみ同期されます。",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it."] =
+        "デバイスがオンラインになると読書進捗を送信し、開いている本についてサーバーに、より新しい位置があれば、そこへ移動するか確認します。実行中は画面の隅に表示され、失敗した場合はお知らせします。ライブラリ自体は、指示したときにのみ同期されます。",
     ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
         "ページめくりをこの時間止めると、開いている本の読書位置をサーバーに送信します。Wi-Fi がすでにオンのときのみ動作し、メッセージは表示しません。送信できなかった位置は後の同期で送信されます。",
     ["Server: %1"] =
@@ -147,6 +147,8 @@ return {
         "そのまま",
     ["Stop synchronizing"] =
         "同期を停止",
+    ["Sync complete"] =
+        "同期が完了しました",
     ["Sync reading progress after page turns: %1"] =
         "ページめくり後に読書進捗を同期: %1",
     ["Sync when KOReader starts: %1"] =
@@ -155,6 +157,8 @@ return {
         "今すぐ同期",
     ["Synchronizes library and reading progress with a self-hosted Kobo Sync server "] =
         "セルフホストの Kobo Sync サーバーとライブラリおよび読書進捗を同期します ",
+    ["Syncing with Kobo…"] =
+        "Kobo と同期中…",
     ["Text list"] =
         "テキスト一覧",
     ["cannot write to the cover cache"] =

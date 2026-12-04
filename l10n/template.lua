@@ -131,8 +131,8 @@ return {
         "Search: %1",
     ["Search…"] =
         "Search…",
-    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
-        "Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it.",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it."] =
+        "Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it.",
     ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
         "Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync.",
     ["Server: %1"] =
@@ -147,6 +147,8 @@ return {
         "Stay",
     ["Stop synchronizing"] =
         "Stop synchronizing",
+    ["Sync complete"] =
+        "Sync complete",
     ["Sync reading progress after page turns: %1"] =
         "Sync reading progress after page turns: %1",
     ["Sync when KOReader starts: %1"] =
@@ -155,6 +157,8 @@ return {
         "Synchronize now",
     ["Synchronizes library and reading progress with a self-hosted Kobo Sync server "] =
         "Synchronizes library and reading progress with a self-hosted Kobo Sync server ",
+    ["Syncing with Kobo…"] =
+        "Syncing with Kobo…",
     ["Text list"] =
         "Text list",
     ["cannot write to the cover cache"] =

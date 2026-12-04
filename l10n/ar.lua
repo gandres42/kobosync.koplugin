@@ -131,8 +131,8 @@ return {
         "بحث: %1",
     ["Search…"] =
         "بحث…",
-    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
-        "يرسل تقدم القراءة فور اتصال الجهاز بالشبكة، ويعرض الانتقال إلى موضع أحدث لدى الخادم للكتاب المفتوح. لا يُظهر أي رسالة إلا إذا تعذّر الوصول إلى الخادم أو فشل أمر ما. أما المكتبة نفسها فلا تُزامَن إلا عندما تطلب ذلك.",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it."] =
+        "يرسل تقدم القراءة فور اتصال الجهاز بالشبكة، ويعرض الانتقال إلى موضع أحدث لدى الخادم للكتاب المفتوح. يظهر في زاوية الشاشة أثناء عمله، ويُعلمك إذا فشل. أما المكتبة نفسها فلا تُزامَن إلا عندما تطلب ذلك.",
     ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
         "يرسل موضع القراءة في الكتاب المفتوح إلى الخادم بعد أن تتوقف عن تقليب الصفحات طوال هذه المدة. لا يعمل إلا عندما تكون شبكة Wi-Fi مفعّلة بالفعل ولا يُظهر أي رسالة؛ والموضع الذي تعذّر إرساله يُرسَل مع مزامنة لاحقة.",
     ["Server: %1"] =
@@ -147,6 +147,8 @@ return {
         "البقاء",
     ["Stop synchronizing"] =
         "إيقاف المزامنة",
+    ["Sync complete"] =
+        "اكتملت المزامنة",
     ["Sync reading progress after page turns: %1"] =
         "مزامنة تقدم القراءة بعد تقليب الصفحات: %1",
     ["Sync when KOReader starts: %1"] =
@@ -155,6 +157,8 @@ return {
         "مزامنة الآن",
     ["Synchronizes library and reading progress with a self-hosted Kobo Sync server "] =
         "يزامن المكتبة وتقدم القراءة مع خادم Kobo Sync مُستضاف ذاتيًا ",
+    ["Syncing with Kobo…"] =
+        "جارٍ المزامنة مع Kobo…",
     ["Text list"] =
         "قائمة نصية",
     ["cannot write to the cover cache"] =

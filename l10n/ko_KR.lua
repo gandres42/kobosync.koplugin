@@ -131,8 +131,8 @@ return {
         "검색: %1",
     ["Search…"] =
         "검색…",
-    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
-        "기기가 온라인이 되면 읽기 진행률을 보내고, 열려 있는 책에 대해 서버에 더 최근 위치가 있으면 그 위치로 이동할지 묻습니다. 서버에 연결할 수 없거나 문제가 생긴 경우가 아니면 아무것도 표시하지 않습니다. 서재 자체는 직접 요청할 때만 동기화됩니다.",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it."] =
+        "기기가 온라인이 되면 읽기 진행률을 보내고, 열려 있는 책에 대해 서버에 더 최근 위치가 있으면 그 위치로 이동할지 묻습니다. 실행되는 동안 화면 모서리에 표시되며, 실패하면 알려 줍니다. 서재 자체는 직접 요청할 때만 동기화됩니다.",
     ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
         "이 시간 동안 페이지를 넘기지 않으면 열려 있는 책의 읽기 위치를 서버로 보냅니다. Wi-Fi가 이미 켜져 있을 때만 동작하며 메시지는 표시하지 않습니다. 보내지 못한 위치는 다음 동기화 때 함께 보냅니다.",
     ["Server: %1"] =
@@ -147,6 +147,8 @@ return {
         "머무르기",
     ["Stop synchronizing"] =
         "동기화 중지",
+    ["Sync complete"] =
+        "동기화 완료",
     ["Sync reading progress after page turns: %1"] =
         "페이지를 넘긴 후 읽기 진행률 동기화: %1",
     ["Sync when KOReader starts: %1"] =
@@ -155,6 +157,8 @@ return {
         "지금 동기화",
     ["Synchronizes library and reading progress with a self-hosted Kobo Sync server "] =
         "자체 호스팅 Kobo Sync 서버와 서재 및 읽기 진행률을 동기화합니다 ",
+    ["Syncing with Kobo…"] =
+        "Kobo와 동기화 중…",
     ["Text list"] =
         "텍스트 목록",
     ["cannot write to the cover cache"] =

@@ -131,8 +131,8 @@ return {
         "Tìm: %1",
     ["Search…"] =
         "Tìm kiếm…",
-    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
-        "Gửi tiến độ đọc ngay khi thiết bị có mạng, và đề nghị chuyển tới vị trí mới hơn mà máy chủ có cho cuốn sách đang mở. Không hiện thông báo nào trừ khi không kết nối được máy chủ hoặc có lỗi. Bản thân thư viện chỉ được đồng bộ khi bạn yêu cầu.",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it."] =
+        "Gửi tiến độ đọc ngay khi thiết bị có mạng, và đề nghị chuyển tới vị trí mới hơn mà máy chủ có cho cuốn sách đang mở. Hiện ở góc màn hình trong khi chạy và báo cho bạn nếu thất bại. Bản thân thư viện chỉ được đồng bộ khi bạn yêu cầu.",
     ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
         "Gửi vị trí đọc của cuốn sách đang mở lên máy chủ khi bạn đã ngừng lật trang trong khoảng thời gian này. Chỉ chạy khi Wi-Fi đã bật và không bao giờ hiện thông báo; vị trí chưa gửi được sẽ được gửi trong lần đồng bộ sau.",
     ["Server: %1"] =
@@ -147,6 +147,8 @@ return {
         "Ở lại",
     ["Stop synchronizing"] =
         "Dừng đồng bộ",
+    ["Sync complete"] =
+        "Đồng bộ hoàn tất",
     ["Sync reading progress after page turns: %1"] =
         "Đồng bộ tiến độ đọc sau khi lật trang: %1",
     ["Sync when KOReader starts: %1"] =
@@ -155,6 +157,8 @@ return {
         "Đồng bộ ngay",
     ["Synchronizes library and reading progress with a self-hosted Kobo Sync server "] =
         "Đồng bộ thư viện và tiến độ đọc với máy chủ Kobo Sync tự lưu trữ ",
+    ["Syncing with Kobo…"] =
+        "Đang đồng bộ với Kobo…",
     ["Text list"] =
         "Danh sách văn bản",
     ["cannot write to the cover cache"] =

@@ -131,8 +131,8 @@ return {
         "搜尋：%1",
     ["Search…"] =
         "搜尋…",
-    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
-        "裝置連上網路後傳送閱讀進度；若伺服器上有目前開啟書籍的較新位置，會詢問是否跳至該處。除非無法連線至伺服器或發生錯誤，否則不會顯示任何訊息。書庫本身只會在你要求時才同步。",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it."] =
+        "裝置連上網路後傳送閱讀進度；若伺服器上有目前開啟書籍的較新位置，會詢問是否跳至該處。執行時會顯示在螢幕角落，失敗時會提示。書庫本身只會在你要求時才同步。",
     ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
         "停止翻頁達這段時間後，將目前開啟書籍的閱讀位置傳送到伺服器。僅在 Wi-Fi 已開啟時執行，且從不顯示訊息；未能傳送的位置會在之後的同步中送出。",
     ["Server: %1"] =
@@ -147,6 +147,8 @@ return {
         "留在此處",
     ["Stop synchronizing"] =
         "停止同步",
+    ["Sync complete"] =
+        "同步完成",
     ["Sync reading progress after page turns: %1"] =
         "翻頁後同步閱讀進度：%1",
     ["Sync when KOReader starts: %1"] =
@@ -155,6 +157,8 @@ return {
         "立即同步",
     ["Synchronizes library and reading progress with a self-hosted Kobo Sync server "] =
         "與自架 Kobo Sync 伺服器同步書庫與閱讀進度 ",
+    ["Syncing with Kobo…"] =
+        "正在與 Kobo 同步…",
     ["Text list"] =
         "文字清單",
     ["cannot write to the cover cache"] =

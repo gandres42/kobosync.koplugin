@@ -131,8 +131,8 @@ return {
         "Recherche : %1",
     ["Search…"] =
         "Rechercher…",
-    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
-        "Envoie la progression de lecture dès que l'appareil est en ligne et propose d'aller à une position plus récente que le serveur possède pour le livre ouvert. N'affiche rien, sauf si le serveur est injoignable ou si une erreur survient. La bibliothèque elle-même n'est synchronisée que lorsque vous le demandez.",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it."] =
+        "Envoie la progression de lecture dès que l'appareil est en ligne et propose d'aller à une position plus récente que le serveur possède pour le livre ouvert. S'affiche dans le coin pendant son exécution et vous prévient en cas d'échec. La bibliothèque elle-même n'est synchronisée que lorsque vous le demandez.",
     ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
         "Envoie au serveur la position de lecture du livre ouvert lorsque vous avez cessé de tourner les pages pendant cette durée. Ne fonctionne que si le Wi-Fi est déjà activé et n'affiche jamais de message ; une position qui n'a pas pu être envoyée partira lors d'une synchronisation ultérieure.",
     ["Server: %1"] =
@@ -147,6 +147,8 @@ return {
         "Rester",
     ["Stop synchronizing"] =
         "Arrêter la synchronisation",
+    ["Sync complete"] =
+        "Synchronisation terminée",
     ["Sync reading progress after page turns: %1"] =
         "Synchroniser la progression après les changements de page : %1",
     ["Sync when KOReader starts: %1"] =
@@ -155,6 +157,8 @@ return {
         "Synchroniser maintenant",
     ["Synchronizes library and reading progress with a self-hosted Kobo Sync server "] =
         "Synchronise la bibliothèque et la progression de lecture avec un serveur Kobo Sync auto-hébergé ",
+    ["Syncing with Kobo…"] =
+        "Synchronisation avec Kobo…",
     ["Text list"] =
         "Liste textuelle",
     ["cannot write to the cover cache"] =

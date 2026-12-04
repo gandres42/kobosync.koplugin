@@ -131,8 +131,8 @@ return {
         "ค้นหา: %1",
     ["Search…"] =
         "ค้นหา…",
-    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Says nothing unless the server cannot be reached or something fails. The library itself is only synchronized when you ask for it."] =
-        "ส่งความคืบหน้าการอ่านทันทีที่เครื่องออนไลน์ และเสนอให้ข้ามไปยังตำแหน่งที่ใหม่กว่าซึ่งเซิร์ฟเวอร์มีสำหรับหนังสือที่เปิดอยู่ จะไม่แสดงข้อความใดๆ เว้นแต่ติดต่อเซิร์ฟเวอร์ไม่ได้หรือเกิดข้อผิดพลาด ส่วนคลังหนังสือจะซิงค์เฉพาะเมื่อคุณสั่งเท่านั้น",
+    ["Sends reading progress once the device is online, and offers to jump to a newer position the server has for the open book. Shows in the corner while it runs, and says so if it fails. The library itself is only synchronized when you ask for it."] =
+        "ส่งความคืบหน้าการอ่านทันทีที่เครื่องออนไลน์ และเสนอให้ข้ามไปยังตำแหน่งที่ใหม่กว่าซึ่งเซิร์ฟเวอร์มีสำหรับหนังสือที่เปิดอยู่ แสดงที่มุมจอระหว่างทำงาน และแจ้งให้ทราบหากล้มเหลว ส่วนคลังหนังสือจะซิงค์เฉพาะเมื่อคุณสั่งเท่านั้น",
     ["Sends the open book's reading position to the server once you have stopped turning pages for this long. Runs only while Wi-Fi is already on and never shows a message; a position that could not be sent goes out with a later sync."] =
         "ส่งตำแหน่งการอ่านของหนังสือที่เปิดอยู่ไปยังเซิร์ฟเวอร์ เมื่อคุณหยุดพลิกหน้าครบระยะเวลานี้ ทำงานเฉพาะเมื่อเปิด Wi-Fi อยู่แล้วและจะไม่แสดงข้อความใดๆ ตำแหน่งที่ส่งไม่สำเร็จจะถูกส่งไปพร้อมการซิงค์ครั้งถัดไป",
     ["Server: %1"] =
@@ -147,6 +147,8 @@ return {
         "อยู่ต่อ",
     ["Stop synchronizing"] =
         "หยุดการซิงค์",
+    ["Sync complete"] =
+        "ซิงค์เสร็จสมบูรณ์",
     ["Sync reading progress after page turns: %1"] =
         "ซิงค์ความคืบหน้าการอ่านหลังพลิกหน้า: %1",
     ["Sync when KOReader starts: %1"] =
@@ -155,6 +157,8 @@ return {
         "ซิงค์ตอนนี้",
     ["Synchronizes library and reading progress with a self-hosted Kobo Sync server "] =
         "ซิงค์คลังหนังสือและความคืบหน้าการอ่านกับเซิร์ฟเวอร์ Kobo Sync ที่คุณโฮสต์เอง ",
+    ["Syncing with Kobo…"] =
+        "กำลังซิงค์กับ Kobo…",
     ["Text list"] =
         "รายการแบบข้อความ",
     ["cannot write to the cover cache"] =
